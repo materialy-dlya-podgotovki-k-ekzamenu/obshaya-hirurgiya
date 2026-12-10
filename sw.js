@@ -1,6 +1,6 @@
 /* Офлайн-режим. Каркас (html/js/css) — сначала сеть, потом кэш.
    Данные (data/*) — сначала кэш, потом сеть: они тяжёлые и меняются редко. */
-const CACHE = "oh-v30";
+const CACHE = "oh-v31";
 const SHELL = [
   "./", "index.html", "manifest.webmanifest",
   "assets/style.css", "assets/app.js", "assets/icon.svg",
