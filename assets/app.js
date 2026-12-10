@@ -4,7 +4,7 @@
    остальные подтягиваются в фоне и кэшируются в браузере.
    ============================================================ */
 
-const APP_VERSION = "v29";
+const APP_VERSION = "v30";
 const INDEX_URL = "data/index.json";
 
 let INDEX = [];              // метаданные разделов
@@ -270,20 +270,6 @@ function applyTheme(t) {
 applyTheme(store.get("oh_theme", "light"));
 themeBtn.onclick = () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
 
-/* ---------- озвучка ---------- */
-let speakingBtn = null;
-function speak(text, btn) {
-  if (!("speechSynthesis" in window)) { toast("Браузер не поддерживает озвучку"); return; }
-  window.speechSynthesis.cancel();
-  if (speakingBtn === btn) { speakingBtn = null; btn.textContent = "🔊"; return; }
-  if (speakingBtn) speakingBtn.textContent = "🔊";
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "ru-RU"; u.rate = 0.95;
-  u.onend = () => { if (btn) btn.textContent = "🔊"; if (speakingBtn === btn) speakingBtn = null; };
-  window.speechSynthesis.speak(u);
-  if (btn) { speakingBtn = btn; btn.textContent = "⏹"; }
-}
-
 /* ---------- навигация ---------- */
 document.querySelectorAll(".nav-btn").forEach(b => b.onclick = () => showView(b.dataset.view));
 document.getElementById("menuBtn").onclick = () => document.getElementById("sidebar").classList.toggle("open");
@@ -340,7 +326,6 @@ async function renderTheory(scrollTo) {
 
   box.querySelectorAll("[data-done]").forEach(cb => cb.onchange = e => toggleKnown(cb.dataset.done, e.target.checked));
   box.querySelectorAll("[data-star]").forEach(st => st.onclick = () => toggleMark(st.dataset.star));
-  box.querySelectorAll("[data-speak]").forEach(b => b.onclick = () => speak(b.dataset.speak, b));
   updateProgress();
 
   if (scrollTo) {
@@ -354,7 +339,6 @@ function qHTML(q, s) {
   const isDone = known.has(key), isMark = marks.has(key);
   const twinsOf = twins[String(q.n)] || [];
   const hasNote = q.blocks.some(b => b.html.includes('<blockquote'));
-  const speakText = q.remember.length ? q.remember.join(". ") : q.q;
 
   return '<article class="q' + (isDone ? " done" : "") + '" id="q-' + q.n + '">' +
     '<div class="q-head">' +
@@ -368,8 +352,7 @@ function qHTML(q, s) {
     '</div>' +
     '<div class="q-body">' + q.blocks.map(b => (b.h ? "<h4>" + esc(b.h) + "</h4>" : "") + b.html).join("") + '</div>' +
     (q.remember.length ?
-      '<div class="remember"><h4>Запомнить для зачёта ' +
-      '<button class="speak" data-speak="' + esc(speakText).replace(/"/g, "&quot;") + '" title="Прослушать">🔊</button></h4>' +
+      '<div class="remember"><h4>Запомнить для зачёта</h4>' +
       '<ul>' + q.remember.map(r => "<li>" + inline(r) + "</li>").join("") + '</ul></div>' : "") +
     (q.src ? '<div class="src">Источник: ' + esc(q.src) + '</div>' : "") +
     (twinsOf.length ? '<div class="twins">Похожие вопросы: ' +
@@ -585,7 +568,6 @@ async function loadSchemes() {
   return schemes;
 }
 let schemeFilter = "all";
-let schemeExam = false;
 
 const ACCENTS = ["blue", "teal", "amber", "violet", "green", "rose"];
 const ICONS = { tree: "🧭", flow: "⚙️", timeline: "⏱️", matrix: "📊", compare: "⚖️" };
@@ -758,13 +740,11 @@ async function renderSchemes() {
   const covered = [...new Set(schemes.map(s => s.q).concat(draws.map(d => d.q)))];
 
   const allItems = draws.concat(list);
-  const toolbar = '<div class="scheme-toolbar">' +
-    '<label class="switch"><input type="checkbox" id="examMode"' + (schemeExam ? " checked" : "") + '> режим самопроверки</label>' +
-    '<span class="hint-inline">Иллюстраций и схем: ' + allItems.length + " (вопросов " + covered.length + " из " + TOTAL +
-    ")</span></div>";
+  const toolbar = '<div class="scheme-toolbar"><span class="hint-inline">Иллюстраций и схем: ' +
+    allItems.length + " (вопросов " + covered.length + " из " + TOTAL + ")</span></div>";
 
   const cards = allItems.map(sch =>
-    '<section class="sch accent-' + ACCENTS[allItems.indexOf(sch) % ACCENTS.length] + (schemeExam ? " masked" : "") + '" id="scheme-' + sch.id + '">' +
+    '<section class="sch accent-' + ACCENTS[allItems.indexOf(sch) % ACCENTS.length] + '" id="scheme-' + sch.id + '">' +
       '<div class="sch-head">' +
         '<span class="sch-icon">' + (sch.icon || ICONS[sch.type] || "📌") + "</span>" +
         '<div class="sch-titles">' +
@@ -775,10 +755,6 @@ async function renderSchemes() {
       (sch.lead ? '<p class="sch-lead">' + inline(sch.lead) + "</p>" : "") +
       '<div class="sch-viz">' + renderSchemeBody(sch) + "</div>" +
       (sch.note ? '<div class="sch-note"><span class="sch-note-ic">💡</span><span>' + inline(sch.note) + "</span></div>" : "") +
-      '<div class="sch-actions">' +
-        '<button class="btn small" data-act="mask">Скрыть подписи</button>' +
-        '<button class="btn small" data-act="unmask">Показать всё</button>' +
-      "</div>" +
     "</section>").join("");
 
   // ВАЖНО: собираем HTML один раз и присваиваем целиком —
@@ -787,24 +763,8 @@ async function renderSchemes() {
 
   // ---- единый обработчик ----
   box.onclick = e => {
-    const act = e.target.closest("[data-act]");
-    if (act) {
-      const sec = act.closest(".sch");
-      sec.classList.toggle("masked", act.dataset.act === "mask");
-      if (act.dataset.act === "unmask") sec.querySelectorAll(".lbl.revealed").forEach(l => l.classList.remove("revealed"));
-      return;
-    }
-    const grid = e.target.closest(".sum-grid");
-    if (grid && e.target.closest(".lbl")) {
-      if (grid.classList.contains("masked")) e.target.closest(".lbl").classList.add("revealed");
-      return;
-    }
     const sec = e.target.closest(".sch");
     if (!sec) return;
-    if (sec.classList.contains("masked")) {
-      const l = e.target.closest(".lbl");
-      if (l) { l.classList.add("revealed"); return; }
-    }
     const vt = e.target.closest(".vt-node");
     if (vt) {
       const panel = vt.closest(".sch").querySelector(".svg-detail");
@@ -827,8 +787,6 @@ async function renderSchemes() {
     }
   };
 
-  const em = document.getElementById("examMode");
-  if (em) em.onchange = () => { schemeExam = em.checked; renderSchemes(); };
 }
 
 /* ---------- выжимки ---------- */

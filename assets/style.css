@@ -137,7 +137,6 @@ html[data-theme="light"] .q-body blockquote.note{background:#fff7ec}
 .twin-link{border:1px solid var(--line); background:var(--bg); color:var(--accent); border-radius:999px;
   padding:4px 10px; font-size:12.5px; text-decoration:none}
 .q.done{border-color:color-mix(in srgb, var(--ok) 45%, var(--line))}
-.speak{border:1px solid var(--line); background:var(--card); border-radius:8px; padding:2px 7px; font-size:13px; color:var(--muted)}
 
 /* карточки-блиц */
 .cards-wrap{max-width:760px; margin:0 auto}
@@ -170,8 +169,7 @@ html[data-theme="light"] .q-body blockquote.note{background:#fff7ec}
 .hard-item small{display:block; color:var(--muted); font-size:12px; margin-top:4px}
 
 /* ---------- схемы и таблицы ---------- */
-.scheme-toolbar{display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin:0 0 18px;
-  background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 14px}
+.scheme-toolbar{display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin:0 0 16px; padding:0 2px}
 .hint-inline{font-size:12.5px; color:var(--muted)}
 
 /* цветовые акценты */
@@ -206,12 +204,9 @@ html[data-theme="dark"] .accent-rose  {--c:#fb7185; --cs:#2e161c; --cl:#4c2530}
 .sch-note{margin:8px 20px 0 22px; padding:10px 14px; border-radius:10px; background:var(--cs);
   color:var(--text); font-size:13.5px; display:flex; gap:9px; align-items:flex-start}
 .sch-note-ic{flex:none}
-.sch-actions{display:flex; gap:8px; padding:14px 20px 18px 22px; flex-wrap:wrap; border-top:1px solid var(--line); margin-top:14px}
 
 /* подписи / самопроверка */
 .lbl{transition:filter .18s ease, opacity .18s ease}
-.sch.masked .sch-viz .lbl, .sum-grid.masked .lbl{filter:blur(5px); opacity:.55; cursor:pointer}
-.sch.masked .sch-viz .lbl.revealed, .sum-grid.masked .lbl.revealed{filter:none; opacity:1; cursor:auto}
 
 /* --- дерево --- */
 .viz-tree{display:flex; flex-direction:column; align-items:center}
@@ -246,8 +241,6 @@ html[data-theme="dark"] .accent-rose  {--c:#fb7185; --cs:#2e161c; --cl:#4c2530}
 .viz-draw svg{width:100%; min-width:620px; height:auto; display:block}
 .dw-cap{font-size:10.5px; letter-spacing:.6px; text-transform:uppercase; fill:var(--muted); font-weight:700}
 .dw-lab text{fill:var(--text)}
-.sch.masked .viz-draw .lbl{filter:blur(5px); opacity:.55; cursor:pointer}
-.sch.masked .viz-draw .lbl.revealed{filter:none; opacity:1}
 @media (max-width:700px){ .viz-draw svg{min-width:560px} }
 
 /* SVG-дерево */
@@ -268,8 +261,6 @@ html[data-theme="dark"] .tr-root{fill:#070d15}
 .vt-node:hover .tr-item{fill:var(--c,var(--accent))}
 .svg-detail{margin:10px 0 0; padding:11px 14px; border-radius:10px; background:var(--accent-soft);
   border-left:3px solid var(--accent); font-size:13.5px; animation:fade .18s ease}
-.sch.masked .viz-svg .lbl{filter:blur(4.5px); opacity:.55; cursor:pointer}
-.sch.masked .viz-svg .lbl.revealed{filter:none; opacity:1}
 
 /* --- поток шагов --- */
 .vf{list-style:none; margin:0; padding:0; position:relative}
@@ -338,7 +329,6 @@ table.viz-table{width:100%; border-collapse:collapse; margin:0; font-size:14px}
   .sch-head{padding:14px 14px 0 18px}
   .sch-viz{padding:14px 14px 4px 18px}
   .sch-lead,.sch-note{margin-left:18px; margin-right:14px}
-  .sch-actions{padding:12px 14px 14px 18px}
   .vtl-item{flex:0 0 190px}
   .vf-step{padding-left:46px}
 }
