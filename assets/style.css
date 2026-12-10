@@ -361,13 +361,33 @@ footer.site li{margin:4px 0}
   .remember{background:#f4f4f4 !important; border-color:#999}
 }
 
-
-/* ===== Мобильные исправления (v31) — телефон: заголовок на всю ширину, таблицы прокручиваются ===== */
+/* ===== Мобильные исправления (v32): всё вписывается в экран без прокрутки ===== */
 @media (max-width:640px){
+  /* заголовок вопроса: бейдж + инструменты в строку, заголовок ниже на всю ширину */
   .q-head{flex-wrap:wrap}
   .q-head .qnum{order:1}
   .q-head .chip-note{order:2}
   .q-head .q-tools{order:3; margin-left:auto}
   .q-head h3{order:4; flex:1 1 100%; margin-top:8px}
-  table{display:block; overflow-x:auto; max-width:100%}
+
+  /* таблицы: каждая строка — карточка, столбцы подписаны */
+  table, tbody, tr, td{display:block; width:auto}
+  thead{display:none}
+  tr{border:1px solid var(--line); border-radius:10px; margin:10px 0; padding:4px 0; background:var(--card)}
+  td{border:0; border-top:1px dashed var(--line); padding:8px 12px; white-space:normal}
+  td:first-child{border-top:0; font-weight:700}
+  td[data-label]::before{content:attr(data-label); display:block; font-size:10.5px;
+    letter-spacing:.5px; text-transform:uppercase; color:var(--muted); margin-bottom:2px}
+  td:first-child::before{display:none}
+  .viz-table-wrap{border:0}
+  .viz-table tbody tr:nth-child(even) td{background:transparent}
+
+  /* SVG-схемы и рисунки: вписываются в ширину (масштаб — щипком) */
+  .viz-draw svg, .viz-svg{min-width:0 !important; width:100%}
+  .viz-draw, .viz-svg-wrap{overflow-x:visible}
+
+  /* таймлайн: вертикальный список вместо карусели */
+  .vtl{flex-direction:column; overflow-x:visible; gap:8px; padding-bottom:6px}
+  .vtl::before{display:none}
+  .vtl-item{flex:auto; padding-top:46px}
 }

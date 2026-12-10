@@ -964,3 +964,21 @@ function prefetchRest() {
   loadExtras().then(() => { if (view === "theory") renderTheory(); });
   prefetchRest();
 })();
+
+/* ===== Мобильные исправления v32: подписи столбцов для таблиц-карточек ===== */
+function labelTables(root){
+  (root || document).querySelectorAll("table").forEach(t => {
+    if (t.dataset.labeled) return;
+    const heads = Array.from(t.querySelectorAll("thead th")).map(th => th.textContent.trim());
+    if (!heads.length) return;
+    t.querySelectorAll("tr").forEach(tr => {
+      if (tr.closest("thead")) return;
+      Array.from(tr.children).forEach((td, i) => {
+        if (heads[i] && td.tagName === "TD") td.setAttribute("data-label", heads[i]);
+      });
+    });
+    t.dataset.labeled = "1";
+  });
+}
+new MutationObserver(() => labelTables(document)).observe(document.documentElement, {childList:true, subtree:true});
+labelTables(document);
