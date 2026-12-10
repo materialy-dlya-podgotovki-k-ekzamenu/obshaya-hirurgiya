@@ -360,3 +360,14 @@ footer.site li{margin:4px 0}
   .q{box-shadow:none; border:1px solid #ccc; break-inside:avoid; page-break-inside:avoid}
   .remember{background:#f4f4f4 !important; border-color:#999}
 }
+
+
+/* ===== Мобильные исправления (v31) — телефон: заголовок на всю ширину, таблицы прокручиваются ===== */
+@media (max-width:640px){
+  .q-head{flex-wrap:wrap}
+  .q-head .qnum{order:1}
+  .q-head .chip-note{order:2}
+  .q-head .q-tools{order:3; margin-left:auto}
+  .q-head h3{order:4; flex:1 1 100%; margin-top:8px}
+  table{display:block; overflow-x:auto; max-width:100%}
+}
