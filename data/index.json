@@ -1,0 +1,78 @@
+{
+ "version": 3,
+ "total": 88,
+ "sections": [
+  {
+   "section": 1,
+   "roman": "I",
+   "title": "I. История хирургии. Асептика и антисептика.",
+   "short": "История хирургии. Асептика и антисептика.",
+   "range": "1-12",
+   "count": 12,
+   "file": "data/01-istoriya-aseptika.md"
+  },
+  {
+   "section": 2,
+   "roman": "II",
+   "title": "II. Кровотечение и переливание крови.",
+   "short": "Кровотечение и переливание крови.",
+   "range": "13-27",
+   "count": 15,
+   "file": "data/02-krovotechenie.md"
+  },
+  {
+   "section": 3,
+   "roman": "III",
+   "title": "III. Операция. Обезболивание.",
+   "short": "Операция. Обезболивание.",
+   "range": "28-42",
+   "count": 15,
+   "file": "data/03-operaciya-obezbolivanie.md"
+  },
+  {
+   "section": 4,
+   "roman": "IV",
+   "title": "IV. Травматология",
+   "short": "Травматология",
+   "range": "43-52",
+   "count": 10,
+   "file": "data/04-travmatologiya.md"
+  },
+  {
+   "section": 5,
+   "roman": "V",
+   "title": "V. Раны",
+   "short": "Раны",
+   "range": "53-58",
+   "count": 6,
+   "file": "data/05-rany.md"
+  },
+  {
+   "section": 6,
+   "roman": "VI",
+   "title": "VI. Ожоги",
+   "short": "Ожоги",
+   "range": "59-64",
+   "count": 6,
+   "file": "data/06-ozhogi.md"
+  },
+  {
+   "section": 7,
+   "roman": "VII",
+   "title": "VII. Хирургическая инфекция.",
+   "short": "Хирургическая инфекция.",
+   "range": "65-82",
+   "count": 18,
+   "file": "data/07-hirurgicheskaya-infekciya.md"
+  },
+  {
+   "section": 8,
+   "roman": "VIII",
+   "title": "VIII. Онкология",
+   "short": "Онкология",
+   "range": "83-88",
+   "count": 6,
+   "file": "data/08-onkologiya.md"
+  }
+ ]
+}

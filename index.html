@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Общая хирургия — подготовка к зачёту</title>
+<meta name="description" content="Ответы на 88 вопросов к зачёту по общей хирургии: теория, блиц-карточки, схемы и таблицы.">
+<meta name="theme-color" content="#2f6fed">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.svg">
+<link rel="preload" href="assets/app.js" as="script">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="top">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Меню">☰</button>
+  <div class="brand">
+    <h1>Общая хирургия</h1>
+    <small>медико-профилактический факультет · 3 курс · 88 вопросов</small>
+  </div>
+  <div class="search-wrap">
+    <span class="ico">🔍</span>
+    <input id="search" type="search" placeholder="Поиск по вопросам и ответам…" autocomplete="off" aria-label="Поиск">
+    <div id="results" role="listbox"></div>
+  </div>
+  <button class="icon-btn" id="themeBtn" aria-label="Переключить тему">🌙</button>
+</header>
+
+<div class="layout">
+  <aside class="left" id="sidebar">
+    <div class="panel">
+      <button class="nav-btn active" data-view="theory"><span class="n">1</span> Теория</button>
+      <button class="nav-btn" data-view="summary"><span class="n">2</span> Выжимки</button>
+      <button class="nav-btn" data-view="cards"><span class="n">3</span> Блиц-карточки</button>
+      <button class="nav-btn" data-view="hard"><span class="n">4</span> Трудные <span class="badge-count hidden" id="hardCount">0</span></button>
+      <button class="nav-btn" data-view="schemes"><span class="n">5</span> Схемы и рисунки</button>
+    </div>
+
+    <div class="panel progress-box">
+      <div class="progres-row"><span>Освоено</span><span id="pct">0%</span></div>
+      <div class="bar"><i id="barFill"></i></div>
+      <div id="miniStats" class="mini-stats"></div>
+    </div>
+
+    <div class="panel jump-box">
+      <label for="jump">К вопросу №</label>
+      <div class="jump-row">
+        <input id="jump" type="number" min="1" max="88" inputmode="numeric" placeholder="напр. 46">
+        <button class="btn small" id="jumpBtn">→</button>
+      </div>
+      <button class="btn small wide" id="printBtn">Печать раздела</button>
+    </div>
+    <p class="side-note">Данные хранятся в этом браузере. Прогресс не теряется.</p>
+  </aside>
+
+  <main id="main">
+    <div id="loading" class="loading">
+      <div class="skel"></div><div class="skel short"></div><div class="skel"></div><div class="skel short"></div>
+    </div>
+
+    <!-- ТЕОРИЯ -->
+    <section id="view-theory" class="hidden">
+      <div class="section-tabs" id="sectionTabs"></div>
+      <div class="hint" id="sectionHint"></div>
+      <div id="questions"></div>
+    </section>
+
+    <!-- КАРТОЧКИ -->
+    <!-- ВЫЖИМКИ -->
+    <section id="view-summary" class="hidden">
+      <h2 class="view-title">Выжимки по вопросам</h2>
+      <p class="hint">88 карточек · 7 ключевых пунктов на каждый вопрос. Включите режим самопроверки и вспоминайте вслух, потом откройте карточку.</p>
+      <div class="section-tabs" id="sumTabs"></div>
+      <div id="sumList"></div>
+    </section>
+
+    <section id="view-cards" class="hidden">
+      <div class="cards-wrap">
+        <div class="cards-top">
+          <div class="counter" id="cardsCounter"></div>
+          <label class="switch"><input type="checkbox" id="onlyUnknown"> только невыученные</label>
+        </div>
+        <div class="card-stage">
+          <div class="card" id="card">
+            <div class="face front">
+              <small id="cardSection"></small>
+              <h3 id="cardQuestion"></h3>
+              <div class="flip-hint">Нажмите на карточку или пробел — увидеть короткий ответ</div>
+            </div>
+            <div class="face back">
+              <small>Коротко</small>
+              <p id="cardShort"></p>
+              <button class="btn small" id="fullBtn">Показать весь ответ</button>
+              <div id="cardFull" class="hidden"></div>
+            </div>
+          </div>
+        </div>
+        <div class="card-actions">
+          <button class="btn ok" id="knowBtn">Знаю (1)</button>
+          <button class="btn" id="repeatBtn">Повторить (2)</button>
+          <button class="btn" id="flipBtn">Перевернуть</button>
+        </div>
+        <p class="hint center">Клавиши: 1 — знаю, 2 — повторить, пробел — перевернуть, ← → — листать</p>
+      </div>
+    </section>
+
+    <!-- ТРУДНЫЕ -->
+    <section id="view-hard" class="hidden">
+      <h2 class="view-title">Трудные вопросы</h2>
+      <p class="hint">Сюда попадают вопросы, которые вы чаще всего отмечали «Повторить». Чем больше счётчик — тем выше в списке.</p>
+      <div id="hardList"></div>
+    </section>
+
+    <!-- СХЕМЫ -->
+    <section id="view-schemes" class="hidden">
+      <h2 class="view-title">Схемы и рисунки</h2>
+      <p class="hint">Рисунки со строением (кожа, костная мозоль, сосуды, палец, жгут, рана) и визуальные схемы: классификации, алгоритмы, стадии. Номера вопросов кликабельны — открывают ответ в теории.</p>
+      <div class="section-tabs" id="schemeTabs"></div>
+      <div id="schemesList"></div>
+    </section>
+
+    <!-- ПОИСК -->
+    <section id="view-search" class="hidden">
+      <h2 class="view-title">Результаты поиска</h2>
+      <div id="searchList"></div>
+    </section>
+  </main>
+</div>
+
+<footer class="site">
+  <div class="inner">
+    <h4>Источники информации</h4>
+    <ul id="sourcesList">
+      <li>Лекции заведующего кафедрой общей хирургии</li>
+      <li>Методические указания кафедры</li>
+      <li>Ответы студентов прошлых лет</li>
+    </ul>
+    <p class="foot-note">Материал подготовлен для личной подготовки к зачёту. Формулировки вопросов — по официальному списку кафедры.
+      <span id="appver" class="appver"></span></p>
+  </div>
+</footer>
+
+<script>
+  // если service worker обновился — один раз перезагружаем страницу
+  if (navigator.serviceWorker && navigator.serviceWorker.addEventListener) {
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (refreshing) return;
+      refreshing = true;
+      location.reload();
+    });
+  }
+</script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

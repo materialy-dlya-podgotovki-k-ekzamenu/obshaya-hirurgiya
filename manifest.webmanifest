@@ -1,0 +1,15 @@
+{
+  "name": "Общая хирургия — подготовка к зачёту",
+  "short_name": "Общая хирургия",
+  "description": "88 вопросов к зачёту: теория, блиц-карточки, схемы и таблицы",
+  "lang": "ru",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#2f6fed",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
